@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
 import "./main.global.css"
+
 import { hot } from 'react-hot-loader/root';
+
 import { Layout } from './shared/Layout';
 import { Header } from './shared/Header';
 import { Content } from './shared/Content';
 import { CardsList } from './shared/CardsList';
 import { MyList } from './shared/MyList';
+
 import { generateId, generateRandomString } from './utils/react/generateRandomIndex';
+
 import { merge } from './utils/js/merge';
 import { Dropdown } from './shared/Dropdown';
 import { preventDefault } from './utils/react/preventDefault';
@@ -22,12 +26,20 @@ const LIST = [
 
 
 function AppComponent() {
+  const [dropdownStateds, setdropdownState] = React.useState(false);
 
   const [list, setList] = React.useState(LIST);
 
 
   const handleClick = (id: string) => {
-    setList(list.filter((item) => item.id != id));
+    const test = list.filter((item) => {
+      return item.id != id
+    })
+
+    //doesn't work without
+    setList(test);
+    console.log(test);
+
   }
 
   const handleAdd = () => {
@@ -59,21 +71,21 @@ function AppComponent() {
         <button onClick={handleAdd}>add something</button>
         <input
           value={value}
-          // onChange={preventDefault(getValue(setValue))}
+          onChange={preventDefault(getValue(setValue))}
           // onChange={composeHandlers(stopPropagation, preventDefault, getValue)(setValue)}
           // onChange={pipe(getValue, stopPropagation, preventDefault)(setValue)}
           type="text"
         />
 
-        {/* <Dropdown
-          onOpen={() => console.log('opened')}
-          onClose={() => console.log('closed')}
-          isOpen={false}
-          button={<button>click me</button>}>
+        <Dropdown
+          onOpen={() => console.log('op')}
+          onClose={() => console.log('cl')}
+          isOpen={dropdownStateds}
+          button={<button onClick={() => setdropdownState(!dropdownStateds)}>click mem</button>}>
           <MyList list={list.map(merge({ onClick: handleClick }))} />
-        </Dropdown> */}
+        </Dropdown>
       </Content>
-    </Layout>
+    </Layout >
   );
 }
 
